@@ -3,7 +3,10 @@
 int main() {
     float valor;
     printf("Digite o valor: ");
-    scanf("%f", &valor);
+    if(scanf("%f", &valor) != 1){
+        printf("Erro: nao e permitido digitar letras. Digite apenas numeros.\n");
+        return 1;
+    }
 
     int n = (int)(valor * 100 + 0.5);
 
@@ -18,7 +21,7 @@ int main() {
     int moedas025 = n / 25;    n %= 25;
     int moedas010 = n / 10;    n %= 10;
     int moedas005 = n / 5;     n %= 5;
-    int moedas001 = n;        
+    int moedas001 = n;
 
     printf("%d nota(s) de R$ 100,00\n", notas100);
     printf("%d nota(s) de R$ 50,00\n",  notas50);
